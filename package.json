@@ -1,0 +1,24 @@
+{
+  "name": "store-infra",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@11.24.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "format": "prettier --write . && terraform fmt -recursive",
+    "format:check": "prettier --check . && terraform fmt -recursive -check",
+    "validate": "sh scripts/validate.sh",
+    "check": "pnpm format:check && pnpm validate",
+    "security": "sh scripts/security.sh",
+    "prepare": "husky || true"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.1",
+    "prettier": "^3.10.3"
+  }
+}
