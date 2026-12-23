@@ -1,9 +1,10 @@
 # Lambda y su puerta de entrada. El código lo publica el repo `api`: aquí solo va un relleno para crear la función.
 
 data "archive_file" "placeholder" {
-  type        = "zip"
-  source_file = "${path.module}/placeholder/index.js.tftpl"
-  output_path = "${path.module}/.terraform/placeholder.zip"
+  type                    = "zip"
+  source_content          = file("${path.module}/placeholder/index.js.tftpl")
+  source_content_filename = "index.js"
+  output_path             = "${path.module}/.terraform/placeholder.zip"
 }
 
 data "aws_iam_policy_document" "lambda_assume" {
