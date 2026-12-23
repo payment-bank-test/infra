@@ -1,0 +1,8 @@
+title = "gitleaks"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Directorios generados"
+paths = ['''node_modules/''', '''\.terraform/''']
