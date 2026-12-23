@@ -2,10 +2,10 @@
 
 Infraestructura de la tienda como código (Terraform, AWS).
 
-| Carpeta      | Crea                                                                    | Estado      |
-| ------------ | ----------------------------------------------------------------------- | ----------- |
-| `bootstrap/` | Bucket S3 privado, versionado y cifrado para el estado de Terraform     | Sin aplicar |
-| (siguiente)  | SPA en S3 y CloudFront, API en API Gateway y Lambda, tablas en DynamoDB | Pendiente   |
+| Carpeta      | Crea                                                                    | Estado    |
+| ------------ | ----------------------------------------------------------------------- | --------- |
+| `bootstrap/` | Bucket S3 privado, versionado y cifrado para el estado de Terraform     | Aplicado  |
+| (siguiente)  | SPA en S3 y CloudFront, API en API Gateway y Lambda, tablas en DynamoDB | Pendiente |
 
 ## Uso
 
@@ -29,3 +29,5 @@ Todo `apply` se revisa antes a partir de su `plan`. No hay claves ni secretos en
 | --------------- | -------------------------------------------------------- |
 | `pnpm check`    | Formato y `terraform validate`, sin credenciales         |
 | `pnpm security` | gitleaks, osv-scanner, semgrep y trivy (necesita Docker) |
+
+El estado de `bootstrap/` es local y no se versiona; si se pierde, se recupera con `terraform import`.
