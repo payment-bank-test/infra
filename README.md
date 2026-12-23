@@ -2,10 +2,10 @@
 
 Infraestructura de la tienda como código (Terraform, AWS).
 
-| Carpeta      | Crea                                                                     | Estado      |
-| ------------ | ------------------------------------------------------------------------ | ----------- |
-| `bootstrap/` | Bucket S3 privado, versionado y cifrado para el estado de Terraform      | Aplicado    |
-| `stack/`     | Web en S3 y CloudFront, API en API Gateway y Lambda, roles de despliegue | Sin aplicar |
+| Carpeta      | Crea                                                                     | Estado   |
+| ------------ | ------------------------------------------------------------------------ | -------- |
+| `bootstrap/` | Bucket S3 privado, versionado y cifrado para el estado de Terraform      | Aplicado |
+| `stack/`     | Web en S3 y CloudFront, API en API Gateway y Lambda, roles de despliegue | Aplicado |
 
 ## Uso
 
