@@ -4,21 +4,26 @@
   "private": true,
   "packageManager": "pnpm@11.24.0",
   "engines": {
-    "node": ">=22"
+    "node": ">=24"
   },
   "scripts": {
     "format": "prettier --write . && terraform fmt -recursive",
     "format:check": "prettier --check . && terraform fmt -recursive -check",
     "validate": "sh scripts/validate.sh",
-    "check": "pnpm format:check && pnpm validate",
+    "check": "sh scripts/check-typescript.sh && pnpm format:check && pnpm typecheck && pnpm validate",
     "security": "sh scripts/security.sh",
-    "prepare": "husky || true"
+    "prepare": "husky || true",
+    "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
+    "@commitlint/types": "^21.3.0",
+    "@types/node": "^24.19.5",
     "husky": "^9.1.7",
     "lint-staged": "^17.7.1",
-    "prettier": "^3.10.3"
-  }
+    "prettier": "^3.10.3",
+    "typescript": "6.0.3"
+  },
+  "type": "module"
 }
