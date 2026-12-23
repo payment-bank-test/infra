@@ -11,6 +11,6 @@ updates:
     groups: { actions: { patterns: ['*'] } }
     cooldown: { default-days: 7 }
   - package-ecosystem: terraform
-    directory: /bootstrap
+    directories: [/bootstrap, /stack]
     schedule: { interval: weekly }
     cooldown: { default-days: 7 }
