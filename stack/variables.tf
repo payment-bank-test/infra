@@ -25,3 +25,15 @@ variable "deploy_subjects" {
     web = "repo:payment-bank-test@372850333/web@1509055314:ref:refs/heads/main"
   }
 }
+
+variable "base_fee_in_cents" {
+  description = "Tarifa base de cada compra."
+  type        = number
+  default     = 300000
+}
+
+variable "delivery_fee_in_cents" {
+  description = "Coste del envío."
+  type        = number
+  default     = 800000
+}
