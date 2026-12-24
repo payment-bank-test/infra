@@ -54,7 +54,15 @@ resource "aws_lambda_function" "api" { # nosemgrep: terraform.aws.security.aws-l
   filename         = data.archive_file.placeholder.output_path
   source_code_hash = data.archive_file.placeholder.output_base64sha256
 
-  depends_on = [aws_cloudwatch_log_group.api, aws_iam_role_policy.api_logs]
+  environment {
+    variables = {
+      PRODUCTS_TABLE        = aws_dynamodb_table.products.name
+      BASE_FEE_IN_CENTS     = var.base_fee_in_cents
+      DELIVERY_FEE_IN_CENTS = var.delivery_fee_in_cents
+    }
+  }
+
+  depends_on = [aws_cloudwatch_log_group.api, aws_iam_role_policy.api_logs, aws_iam_role_policy.api_data]
 
   lifecycle {
     ignore_changes = [filename, source_code_hash]
