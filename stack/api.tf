@@ -54,7 +54,8 @@ resource "aws_lambda_function" "api" { # nosemgrep: terraform.aws.security.aws-l
   filename         = data.archive_file.placeholder.output_path
   source_code_hash = data.archive_file.placeholder.output_base64sha256
 
-  environment {
+  # Nombre de tabla y tarifas, sin secretos: basta el cifrado por defecto de AWS.
+  environment { # nosemgrep: terraform.aws.security.aws-lambda-environment-unencrypted.aws-lambda-environment-unencrypted
     variables = {
       PRODUCTS_TABLE        = aws_dynamodb_table.products.name
       BASE_FEE_IN_CENTS     = var.base_fee_in_cents
