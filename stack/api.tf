@@ -60,6 +60,7 @@ resource "aws_lambda_function" "api" { # nosemgrep: terraform.aws.security.aws-l
       PRODUCTS_TABLE        = aws_dynamodb_table.products.name
       BASE_FEE_IN_CENTS     = var.base_fee_in_cents
       DELIVERY_FEE_IN_CENTS = var.delivery_fee_in_cents
+      ALLOWED_ORIGINS       = "${local.web_url},${local.docs_url}"
     }
   }
 

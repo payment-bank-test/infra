@@ -56,10 +56,23 @@ data "aws_iam_policy_document" "deploy_web" {
   }
 }
 
+data "aws_iam_policy_document" "deploy_docs" {
+  statement {
+    actions   = ["s3:PutObject"]
+    resources = ["${aws_s3_bucket.docs.arn}/*"]
+  }
+
+  statement {
+    actions   = ["cloudfront:CreateInvalidation"]
+    resources = [aws_cloudfront_distribution.docs.arn]
+  }
+}
+
 resource "aws_iam_role_policy" "deploy" {
   for_each = {
-    api = data.aws_iam_policy_document.deploy_api.json
-    web = data.aws_iam_policy_document.deploy_web.json
+    api  = data.aws_iam_policy_document.deploy_api.json
+    web  = data.aws_iam_policy_document.deploy_web.json
+    docs = data.aws_iam_policy_document.deploy_docs.json
   }
 
   name   = "deploy"

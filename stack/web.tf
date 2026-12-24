@@ -1,4 +1,4 @@
-# Bucket privado de la web y distribución que sirve la web y la API bajo un mismo origen.
+# Bucket privado de la web y su distribución.
 
 #trivy:ignore:AVD-AWS-0089 Sin registro de accesos: solo contiene la web pública.
 #trivy:ignore:AVD-AWS-0090 Sin versionado: cada despliegue se reconstruye desde Git.
@@ -37,15 +37,6 @@ data "aws_cloudfront_cache_policy" "optimized" {
   name = "Managed-CachingOptimized"
 }
 
-data "aws_cloudfront_cache_policy" "disabled" {
-  name = "Managed-CachingDisabled"
-}
-
-# Todas las cabeceras menos Host, que API Gateway necesita con su propio nombre.
-data "aws_cloudfront_origin_request_policy" "all_but_host" {
-  name = "Managed-AllViewerExceptHostHeader"
-}
-
 resource "aws_cloudfront_response_headers_policy" "security" {
   name = "${var.name}-security"
 
@@ -71,7 +62,7 @@ resource "aws_cloudfront_response_headers_policy" "security" {
         "default-src 'self'",
         "img-src 'self' data:",
         "style-src 'self' 'unsafe-inline'",
-        "connect-src ${join(" ", concat(["'self'"], var.connect_src))}",
+        "connect-src ${join(" ", concat(["'self'", local.api_url], var.connect_src))}",
         "object-src 'none'",
         "base-uri 'self'",
         "form-action 'self'",
@@ -99,18 +90,6 @@ resource "aws_cloudfront_distribution" "main" { # nosemgrep: terraform.aws.secur
     origin_access_control_id = aws_cloudfront_origin_access_control.web.id
   }
 
-  origin {
-    origin_id   = "api"
-    domain_name = replace(aws_apigatewayv2_api.api.api_endpoint, "https://", "")
-
-    custom_origin_config {
-      http_port              = 80
-      https_port             = 443
-      origin_protocol_policy = "https-only"
-      origin_ssl_protocols   = ["TLSv1.2"]
-    }
-  }
-
   default_cache_behavior {
     target_origin_id           = "web"
     viewer_protocol_policy     = "redirect-to-https"
@@ -118,19 +97,6 @@ resource "aws_cloudfront_distribution" "main" { # nosemgrep: terraform.aws.secur
     cached_methods             = ["GET", "HEAD"]
     compress                   = true
     cache_policy_id            = data.aws_cloudfront_cache_policy.optimized.id
-    response_headers_policy_id = aws_cloudfront_response_headers_policy.security.id
-  }
-
-  # Sin páginas de error propias: convertirían los 404 de la API en la web.
-  ordered_cache_behavior {
-    path_pattern               = "/v1/*"
-    target_origin_id           = "api"
-    viewer_protocol_policy     = "https-only"
-    allowed_methods            = ["GET", "HEAD", "OPTIONS", "PUT", "POST", "PATCH", "DELETE"]
-    cached_methods             = ["GET", "HEAD"]
-    compress                   = true
-    cache_policy_id            = data.aws_cloudfront_cache_policy.disabled.id
-    origin_request_policy_id   = data.aws_cloudfront_origin_request_policy.all_but_host.id
     response_headers_policy_id = aws_cloudfront_response_headers_policy.security.id
   }
 

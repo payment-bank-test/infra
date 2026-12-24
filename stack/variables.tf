@@ -19,10 +19,12 @@ variable "connect_src" {
 # Los repos nuevos de GitHub identifican la organización y el repo con su número, además del nombre.
 variable "deploy_subjects" {
   description = "Claim `sub` de OIDC que puede asumir cada rol de despliegue."
-  type        = object({ api = string, web = string })
+  type        = object({ api = string, web = string, docs = string })
   default = {
     api = "repo:payment-bank-test@372850333/api@1509055198:ref:refs/heads/main"
     web = "repo:payment-bank-test@372850333/web@1509055314:ref:refs/heads/main"
+    # La documentación se publica desde `contracts`.
+    docs = "repo:payment-bank-test@372850333/contracts@1509055100:ref:refs/heads/main"
   }
 }
 
