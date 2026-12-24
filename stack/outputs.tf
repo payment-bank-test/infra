@@ -3,6 +3,22 @@ output "site_url" {
   value       = "https://${aws_cloudfront_distribution.main.domain_name}"
 }
 
+output "api_url" {
+  value = local.api_url
+}
+
+output "docs_url" {
+  value = local.docs_url
+}
+
+output "docs_bucket" {
+  value = aws_s3_bucket.docs.id
+}
+
+output "docs_distribution_id" {
+  value = aws_cloudfront_distribution.docs.id
+}
+
 output "web_bucket" {
   value = aws_s3_bucket.web.id
 }
