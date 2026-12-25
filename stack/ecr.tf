@@ -29,6 +29,13 @@ data "aws_iam_policy_document" "api_images" {
       type        = "Service"
       identifiers = ["lambda.amazonaws.com"]
     }
+
+    # Solo cuando Lambda actúa por una función de esta API.
+    condition {
+      test     = "StringLike"
+      variable = "aws:SourceArn"
+      values   = ["arn:aws:lambda:${var.region}:${data.aws_caller_identity.current.account_id}:function:${var.name}-api*"]
+    }
   }
 }
 
