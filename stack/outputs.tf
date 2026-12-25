@@ -7,6 +7,10 @@ output "api_url" {
   value = local.api_url
 }
 
+output "ecr_repository" {
+  value = aws_ecr_repository.api.repository_url
+}
+
 output "docs_url" {
   value = local.docs_url
 }
