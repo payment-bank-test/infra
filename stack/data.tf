@@ -91,12 +91,12 @@ data "aws_iam_policy_document" "api_data" {
   }
 
   statement {
-    actions   = ["dynamodb:PutItem"]
+    actions   = ["dynamodb:GetItem", "dynamodb:PutItem"]
     resources = [aws_dynamodb_table.checkout["customers"].arn]
   }
 
   statement {
-    actions   = ["dynamodb:PutItem", "dynamodb:UpdateItem"]
+    actions   = ["dynamodb:GetItem", "dynamodb:PutItem", "dynamodb:UpdateItem"]
     resources = [aws_dynamodb_table.checkout["deliveries"].arn]
   }
 
