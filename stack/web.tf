@@ -1,3 +1,14 @@
+# El navegador cambia la tarjeta por un token directamente en la pasarela. Su dirección vive en
+# Parameter Store (la crea quien opera), así no queda en el repositorio.
+data "aws_ssm_parameter" "payment_url" {
+  name = "/${var.name}/payment/api-url"
+}
+
+locals {
+  # Solo el origen: con una ruta, la política bloquearía el resto de la pasarela.
+  payment_origin = regex("^https://[^/]+", data.aws_ssm_parameter.payment_url.value)
+}
+
 # Bucket privado de la web y su distribución.
 
 #trivy:ignore:AVD-AWS-0089 Sin registro de accesos: solo contiene la web pública.
@@ -62,7 +73,7 @@ resource "aws_cloudfront_response_headers_policy" "security" {
         "default-src 'self'",
         "img-src 'self' data:",
         "style-src 'self' 'unsafe-inline'",
-        "connect-src ${join(" ", concat(["'self'", local.api_url], var.connect_src))}",
+        "connect-src ${join(" ", concat(["'self'", local.api_url, local.payment_origin], var.connect_src))}",
         "object-src 'none'",
         "base-uri 'self'",
         "form-action 'self'",
