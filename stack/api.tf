@@ -54,17 +54,22 @@ resource "aws_lambda_function" "api" { # nosemgrep: terraform.aws.security.aws-l
   filename         = data.archive_file.placeholder.output_path
   source_code_hash = data.archive_file.placeholder.output_base64sha256
 
-  # Nombre de tabla y tarifas, sin secretos: basta el cifrado por defecto de AWS.
+  # Nombres de tablas, tarifas y la ruta de los secretos, nunca su valor: basta el cifrado por defecto de AWS.
   environment { # nosemgrep: terraform.aws.security.aws-lambda-environment-unencrypted.aws-lambda-environment-unencrypted
     variables = {
       PRODUCTS_TABLE        = aws_dynamodb_table.products.name
+      TRANSACTIONS_TABLE    = aws_dynamodb_table.checkout["transactions"].name
+      CUSTOMERS_TABLE       = aws_dynamodb_table.checkout["customers"].name
+      DELIVERIES_TABLE      = aws_dynamodb_table.checkout["deliveries"].name
+      IDEMPOTENCY_TABLE     = aws_dynamodb_table.checkout["idempotency"].name
+      SECRETS_PREFIX        = local.secrets_prefix
       BASE_FEE_IN_CENTS     = var.base_fee_in_cents
       DELIVERY_FEE_IN_CENTS = var.delivery_fee_in_cents
       ALLOWED_ORIGINS       = "${local.web_url},${local.docs_url}"
     }
   }
 
-  depends_on = [aws_cloudwatch_log_group.api, aws_iam_role_policy.api_logs, aws_iam_role_policy.api_data]
+  depends_on = [aws_cloudwatch_log_group.api, aws_iam_role_policy.api_logs, aws_iam_role_policy.api_data, aws_iam_role_policy.api_secrets]
 
   lifecycle {
     ignore_changes = [filename, source_code_hash]
