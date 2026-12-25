@@ -40,7 +40,7 @@ resource "aws_iam_role" "deploy" {
 data "aws_iam_policy_document" "deploy_api" {
   statement {
     actions   = ["lambda:UpdateFunctionCode", "lambda:GetFunction", "lambda:GetFunctionConfiguration"]
-    resources = [aws_lambda_function.api.arn]
+    resources = [aws_lambda_function.api_container.arn]
   }
 
   # La sesión de ECR no admite recurso: solo da una clave temporal.

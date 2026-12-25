@@ -31,13 +31,13 @@ resource "aws_cloudwatch_event_rule" "reconcile" {
 
 resource "aws_cloudwatch_event_target" "reconcile" {
   rule = aws_cloudwatch_event_rule.reconcile.name
-  arn  = aws_lambda_function.api.arn
+  arn  = aws_lambda_function.api_container.arn
 }
 
 resource "aws_lambda_permission" "reconcile" {
   statement_id  = "AllowSchedule"
   action        = "lambda:InvokeFunction"
-  function_name = aws_lambda_function.api.function_name
+  function_name = aws_lambda_function.api_container.function_name
   principal     = "events.amazonaws.com"
   source_arn    = aws_cloudwatch_event_rule.reconcile.arn
 }
@@ -45,7 +45,7 @@ resource "aws_lambda_permission" "reconcile" {
 # Sucesos que alguien tiene que mirar: la API los escribe al principio del mensaje.
 resource "aws_cloudwatch_log_metric_filter" "payment_attention" {
   name           = "${var.name}-payment-attention"
-  log_group_name = aws_cloudwatch_log_group.api.name
+  log_group_name = aws_cloudwatch_log_group.api_container.name
   pattern        = "?STUCK_TRANSACTION ?AMOUNT_MISMATCH ?LATE_CHARGE ?CHECK_FAILED"
 
   metric_transformation {
@@ -69,7 +69,7 @@ locals {
     api-errors = {
       namespace  = "AWS/Lambda"
       metric     = "Errors"
-      dimensions = { FunctionName = aws_lambda_function.api.function_name }
+      dimensions = { FunctionName = aws_lambda_function.api_container.function_name }
       comparison = "GreaterThanThreshold"
       threshold  = 0
       missing    = "notBreaching"

@@ -39,3 +39,9 @@ variable "delivery_fee_in_cents" {
   type        = number
   default     = 800000
 }
+
+variable "initial_image_tag" {
+  description = "Imagen con la que se crea la función; después la actualiza el CI de `api`."
+  type        = string
+  default     = "33cc9daed0e17c96c8f9cdc21f792fa1c5a3f27b"
+}
