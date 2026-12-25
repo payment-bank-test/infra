@@ -1,4 +1,4 @@
-# Esqueleto de la tienda: web en S3 y API en Lambda, ambas detrás de la misma distribución de CloudFront.
+# Infraestructura de la tienda: web en S3 y API en Lambda desde una imagen de contenedor.
 
 terraform {
   required_version = ">= 1.10"
@@ -7,10 +7,6 @@ terraform {
     aws = {
       source  = "hashicorp/aws"
       version = "~> 6.0"
-    }
-    archive = {
-      source  = "hashicorp/archive"
-      version = "~> 2.0"
     }
   }
 
